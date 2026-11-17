@@ -37,7 +37,8 @@
 			"dist/credentials/TitanApi.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/TitanSupport/TitanSupport.node.js"
+			"dist/nodes/TitanSupport/TitanSupport.node.js",
+      "dist/nodes/TitanGovernedReview/TitanGovernedReview.node.js"
 		]
 	},
 	"devDependencies": {
