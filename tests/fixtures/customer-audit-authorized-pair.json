@@ -1,0 +1,200 @@
+{
+  "canonical": {
+    "identity": {
+      "response_id": "res_audit_test_001",
+      "request_id": "req_audit_test_001",
+      "generated_at": "2026-10-14T09:45:00Z",
+      "engine_version": "engine-audit-test",
+      "schema_version": "1.0.0"
+    },
+    "intelligence": {
+      "determination": "classified",
+      "classification": {
+        "category": "missing_fields",
+        "subtype": "required_field_missing"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "tsk_approved_evidence"
+      },
+      "facts": {
+        "canonical": {
+          "field": "workflow_id",
+          "fields": [
+            "workflow_id"
+          ],
+          "failure_layer": "schema",
+          "execution_blocked": true
+        },
+        "platform": {
+          "environment": "production",
+          "source": "api",
+          "route": "/v1/analyze"
+        }
+      },
+      "evidence": {
+        "supporting": [
+          {
+            "type": "missing_field_names",
+            "value": [
+              "workflow_id"
+            ],
+            "source": "engine_signature"
+          }
+        ],
+        "conflicting": [],
+        "missing": [],
+        "sufficiency": "insufficient"
+      },
+      "operational_signal": {
+        "severity": "medium",
+        "urgency": "high"
+      },
+      "impact": {
+        "scope": "single_operation",
+        "affected_targets": [
+          "workflow_id"
+        ]
+      },
+      "explanation": {
+        "summary": "Supply the required fields.",
+        "justification": "Required fields were not supplied."
+      }
+    },
+    "recovery": {
+      "recommendation": "supply_missing_fields",
+      "rationale": "Required fields are absent.",
+      "automation": "not_supported",
+      "limitations": [
+        "missing_values_cannot_be_inferred",
+        "developer_input_required"
+      ]
+    },
+    "governance": {
+      "disposition": "approved_with_constraints",
+      "constraints": [
+        "do_not_invent_missing_values",
+        "validate_before_retry"
+      ],
+      "policy": {
+        "policy_id": "titan_stability_kernel",
+        "policy_version": "1.0.0",
+        "intervention": "constrain_recovery_guidance"
+      }
+    },
+    "telemetry": {
+      "execution": {
+        "status": "completed",
+        "duration_ms": 123
+      },
+      "indicators": [],
+      "audit_reference": "aud_test_001"
+    },
+    "extensions": {}
+  },
+  "customer_audit": {
+    "record": {
+      "contract_version": "1.0.0-draft",
+      "projected_at": "2026-11-19T16:36:14.755621Z",
+      "projection_kind": "customer_governed_audit",
+      "publication_clearance": "same_execution_authorized"
+    },
+    "source": {
+      "response_id": "res_audit_test_001",
+      "generated_at": "2026-10-14T09:45:00Z",
+      "engine_version": "engine-audit-test",
+      "canonical_schema_version": "1.0.0"
+    },
+    "finding": {
+      "determination": "classified",
+      "classification": {
+        "category": "missing_fields",
+        "subtype": "required_field_missing"
+      },
+      "confidence": {
+        "level": "high"
+      }
+    },
+    "evidence_assessment": {
+      "sufficiency": "insufficient",
+      "supporting": [
+        {
+          "type": "missing_field_names",
+          "value": [
+            "workflow_id"
+          ],
+          "source": "engine_signature"
+        }
+      ],
+      "conflicting": [],
+      "missing": []
+    },
+    "operational_context": {
+      "severity": "medium",
+      "urgency": "high",
+      "impact_scope": "single_operation",
+      "facts": {
+        "canonical": {
+          "field": "workflow_id",
+          "fields": [
+            "workflow_id"
+          ],
+          "failure_layer": "schema",
+          "execution_blocked": true
+        },
+        "platform": {
+          "environment": "production",
+          "source": "api",
+          "route": "/v1/analyze"
+        }
+      },
+      "affected_targets": [
+        "workflow_id"
+      ],
+      "indicators": []
+    },
+    "recovery_and_limits": {
+      "automation": "not_supported",
+      "limitations": [
+        "missing_values_cannot_be_inferred",
+        "developer_input_required"
+      ],
+      "recommendation": "supply_missing_fields",
+      "rationale": "Required fields are absent."
+    },
+    "governance": {
+      "disposition": "approved_with_constraints",
+      "policy": {
+        "policy_id": "titan_stability_kernel",
+        "policy_version": "1.0.0",
+        "intervention": "constrain_recovery_guidance"
+      },
+      "constraints": [
+        "do_not_invent_missing_values",
+        "validate_before_retry"
+      ]
+    },
+    "execution_and_verification": {
+      "titan_execution_status": "completed",
+      "duration_ms": 123,
+      "source_reference_status": "present_unverified",
+      "durable_storage_status": "not_verified",
+      "independent_integrity_status": "not_verified",
+      "downstream_action_status": "not_verified"
+    },
+    "presentation_notices": [
+      {
+        "path": "source.audit_reference",
+        "reason": "policy_pending"
+      },
+      {
+        "path": "source.request_id",
+        "reason": "policy_pending"
+      }
+    ],
+    "explanation": {
+      "summary": "Supply the required fields.",
+      "justification": "Required fields were not supplied."
+    }
+  }
+}

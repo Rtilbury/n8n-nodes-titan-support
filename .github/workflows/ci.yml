@@ -50,6 +50,9 @@ jobs:
       - name: Run Canonical differential test
         run: node --test tests/canonical-differential.test.cjs
 
+      - name: Run complete n8n regression suite
+        run: node --test
+
       - name: Verify Canonical schema is packaged
         run: |
           npm pack --dry-run --json > npm-pack-manifest.json
