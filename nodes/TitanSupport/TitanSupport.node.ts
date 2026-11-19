@@ -9,9 +9,13 @@ import {
 } from 'n8n-workflow';
 
 import { isCanonicalResponse } from './CanonicalValidator';
+import { isAuthorizedAuditPair } from './PairedAuditValidator';
 
 const TITAN_ANALYZE_URL =
 	'https://b2hmcbgju7.eu-west-1.awsapprunner.com/v1/analyze';
+
+const TITAN_AUDIT_URL =
+    'https://b2hmcbgju7.eu-west-1.awsapprunner.com/v1/analyze-with-audit';
 
 const CLIENT_VERSION = '0.1.5';
 const MAX_EVIDENCE_LENGTH = 200000;
@@ -64,6 +68,22 @@ export class TitanSupport implements INodeType {
 			},
 		],
 		properties: [
+		        {
+		            displayName: 'Response Mode',
+		            name: 'responseMode',
+		            type: 'options',
+		            options: [
+		                { name: 'Canonical Only', value: 'canonical' },
+		                {
+		                    name: 'Canonical + Customer Audit',
+		                    value: 'pairedAudit',
+		                },
+		            ],
+		            default: 'canonical',
+		            description:
+		                'Select Canonical only or a governed Canonical and Customer Audit pair',
+		        },
+
 			{
 				displayName: 'Input',
 				name: 'input',
@@ -92,6 +112,23 @@ export class TitanSupport implements INodeType {
 		const returnData: INodeExecutionData[] = [];
 
 		for (let i = 0; i < items.length; i++) {
+			const responseMode = this.getNodeParameter(
+			    'responseMode',
+			    i,
+			    'canonical',
+			) as string;
+
+			if (
+			    responseMode !== 'canonical' &&
+			    responseMode !== 'pairedAudit'
+			) {
+			    throw new NodeOperationError(
+			        this.getNode(),
+			        'Invalid Titan response mode.',
+			        { itemIndex: i },
+			    );
+			}
+
 			const input = this.getNodeParameter(
 				'input',
 				i,
@@ -167,7 +204,9 @@ export class TitanSupport implements INodeType {
 						'titanApi',
 						{
 							method: 'POST',
-							url: TITAN_ANALYZE_URL,
+							url: responseMode === 'pairedAudit'
+                                                        ? TITAN_AUDIT_URL
+                                                        : TITAN_ANALYZE_URL,
 							headers: {
 								'Content-Type': 'application/json',
 							},
@@ -181,6 +220,22 @@ export class TitanSupport implements INodeType {
 					'Titan API request failed.',
 					{ itemIndex: i },
 				);
+			}
+
+			if (responseMode === 'pairedAudit') {
+			    if (!isAuthorizedAuditPair(response)) {
+			        throw new NodeOperationError(
+			            this.getNode(),
+			            'Titan returned an invalid or unauthorised Canonical and Customer Audit pair.',
+			            { itemIndex: i },
+			        );
+			    }
+
+			    returnData.push({
+			        json: response as unknown as IDataObject,
+			        pairedItem: { item: i },
+			    });
+			    continue;
 			}
 
 			if (
