@@ -38,7 +38,8 @@
 		],
 		"nodes": [
 			"dist/nodes/TitanSupport/TitanSupport.node.js",
-      "dist/nodes/TitanGovernedReview/TitanGovernedReview.node.js"
+      "dist/nodes/TitanGovernedReview/TitanGovernedReview.node.js",
+                        "dist/nodes/TitanCustomerAudit/TitanCustomerAudit.node.js"
 		]
 	},
 	"devDependencies": {
