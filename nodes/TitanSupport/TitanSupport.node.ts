@@ -68,21 +68,21 @@ export class TitanSupport implements INodeType {
 			},
 		],
 		properties: [
-		        {
-		            displayName: 'Response Mode',
-		            name: 'responseMode',
-		            type: 'options',
-		            options: [
-		                { name: 'Canonical Only', value: 'canonical' },
-		                {
-		                    name: 'Canonical + Customer Audit',
-		                    value: 'pairedAudit',
-		                },
-		            ],
-		            default: 'canonical',
-		            description:
-		                'Select Canonical only or a governed Canonical and Customer Audit pair',
-		        },
+                {
+                    displayName: 'Response Mode',
+                    name: 'responseMode',
+                    type: 'options',
+                    options: [
+                        { name: 'Canonical Only', value: 'canonical' },
+                        {
+                            name: 'Canonical + Customer Audit',
+                            value: 'pairedAudit',
+                        },
+                    ],
+                    default: 'canonical',
+                    description:
+                        'Select Canonical only or a governed Canonical and Customer Audit pair',
+                },
 
 			{
 				displayName: 'Input',
@@ -113,20 +113,20 @@ export class TitanSupport implements INodeType {
 
 		for (let i = 0; i < items.length; i++) {
 			const responseMode = this.getNodeParameter(
-			    'responseMode',
-			    i,
-			    'canonical',
+                'responseMode',
+                i,
+                'canonical',
 			) as string;
 
 			if (
-			    responseMode !== 'canonical' &&
-			    responseMode !== 'pairedAudit'
+                responseMode !== 'canonical' &&
+                responseMode !== 'pairedAudit'
 			) {
-			    throw new NodeOperationError(
-			        this.getNode(),
-			        'Invalid Titan response mode.',
-			        { itemIndex: i },
-			    );
+                throw new NodeOperationError(
+                    this.getNode(),
+                    'Invalid Titan response mode.',
+                    { itemIndex: i },
+                );
 			}
 
 			const input = this.getNodeParameter(
@@ -223,19 +223,19 @@ export class TitanSupport implements INodeType {
 			}
 
 			if (responseMode === 'pairedAudit') {
-			    if (!isAuthorizedAuditPair(response)) {
-			        throw new NodeOperationError(
-			            this.getNode(),
-			            'Titan returned an invalid or unauthorised Canonical and Customer Audit pair.',
-			            { itemIndex: i },
-			        );
-			    }
+                if (!isAuthorizedAuditPair(response)) {
+                    throw new NodeOperationError(
+                        this.getNode(),
+                        'Titan returned an invalid or unauthorised Canonical and Customer Audit pair.',
+                        { itemIndex: i },
+                    );
+                }
 
-			    returnData.push({
-			        json: response as unknown as IDataObject,
-			        pairedItem: { item: i },
-			    });
-			    continue;
+                returnData.push({
+                    json: response as unknown as IDataObject,
+                    pairedItem: { item: i },
+                });
+                continue;
 			}
 
 			if (
